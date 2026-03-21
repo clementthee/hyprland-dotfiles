@@ -1,0 +1,48 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Roboto", sans-serif;
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background: rgba(0, 0, 0, 0.8); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    color: #ffffff;
+    /* BORRAMOS EL REDONDEADO AQUÍ */
+    border-radius: 0; 
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 0 4px;
+    color: #ffffff; 
+    margin: 0 2px;
+}
+
+#workspaces button.active {
+    color: #000000; 
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#cpu, #memory, #temperature, #pulseaudio, #network, #idle_inhibitor, #custom-notification, #custom-clock {
+    padding: 0 6px;
+    margin: 0;
+}
+
+#custom-clock {
+    color: #ffffff;
+    font-weight: bold;
+    /* Un poco de espacio extra al final de la barra */
+    padding-right: 12px; 
+}
+
+#custom-cava {
+    padding: 0 10px;
+    background: rgba(45, 45, 45, 0.6); 
+    color: #e3dcdc; 
+    margin: 3px 6px;
+    border-radius: 4px;
+}

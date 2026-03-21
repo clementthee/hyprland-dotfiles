@@ -1,0 +1,48 @@
+/* Contenedor Principal */
+window {
+    margin: 0px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(15, 15, 15, 0.8); /* Vidrio oscuro */
+    border-radius: 12px;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+/* Caja de Búsqueda */
+#input {
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 8px;
+}
+
+/* Lista de Aplicaciones */
+#inner-box {
+    margin: 5px;
+    border: none;
+    background-color: transparent;
+}
+
+/* Cada Item de la lista */
+#entry {
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Efecto cuando pasas el mouse o seleccionas */
+#entry:selected {
+    background-color: rgba(23, 147, 209, 0.4); /* Azul Arch traslúcido */
+    outline: none;
+}
+
+/* Texto de las apps */
+#text {
+    margin: 5px;
+    color: #ffffff;
+}
+
+#text:selected {
+    color: #ffffff;
+    font-weight: bold;
+}

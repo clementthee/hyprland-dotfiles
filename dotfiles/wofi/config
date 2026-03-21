@@ -1,0 +1,12 @@
+mode=drun
+width=30%
+height=400
+locate=top_center
+ignore_case=true
+hide_scroll=true
+print_command=true
+# Esto asegura que aparezca sobre tu barra de vidrio tintado
+layer=overlay
+# Activa el parseo de iconos (usa tus Nerd Fonts)
+show=drun
+allow_images=true
