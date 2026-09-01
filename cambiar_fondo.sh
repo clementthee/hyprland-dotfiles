@@ -1,28 +1,49 @@
 #!/bin/bash
 
-# Directorio de tus fondos
-DIR="/home/clementthee/Pictures/Wallpapers"
-
-# Tiempo de espera (300 segundos = 5 minutos)
+DIR="$HOME/Pictures/Wallpapers"
 SLEEP_TIME=300
+LOG="${XDG_CACHE_HOME:-$HOME/.cache}/cambiar_fondo.log"
 
-# Bucle infinito para que el script no se cierre
+mkdir -p "$(dirname "$LOG")"
+exec >>"$LOG" 2>&1
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+}
+
+wait_for_daemon() {
+    if ! awww query >/dev/null 2>&1; then
+        log "awww-daemon no responde, arrancando..."
+        awww-daemon &
+    fi
+
+    local i
+    for i in $(seq 1 20); do
+        if awww query >/dev/null 2>&1; then
+            log "awww-daemon listo"
+            return 0
+        fi
+        sleep 0.4
+    done
+
+    log "ERROR: awww-daemon no respondió a tiempo"
+    return 1
+}
+
+log "Inicio"
+wait_for_daemon || exit 1
+
 while true; do
-    # Seleccionar un archivo al azar de forma segura
     PAPE=$(find "$DIR" -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.gif" -o -name "*.webp" \) | shuf -n1)
 
-   
     if [ -n "$PAPE" ]; then
-        swww img "$PAPE" --transition-type center --transition-fps 60
-        
-        # Quitamos --skip-sequences para evitar el error
-        wal -i "$PAPE"
-        
-        # Forzamos el refresco de todas las terminales abiertas
-        kill -USR1 $(pgrep -u $USER kitty) 2>/dev/null
+        log "Aplicando $PAPE"
+        awww img "$PAPE" --transition-type center || log "ERROR: awww img falló"
+        wal -i "$PAPE" -n -q || log "WARN: wal falló"
+        pkill -USR1 -x kitty 2>/dev/null || true
+    else
+        log "WARN: no hay wallpapers en $DIR"
     fi
-# ...
 
-    # Esperar antes de la siguiente vuelta
-    sleep $SLEEP_TIME
+    sleep "$SLEEP_TIME"
 done

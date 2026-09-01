@@ -27,16 +27,30 @@ window#waybar {
     background: rgba(255, 255, 255, 0.1);
 }
 
-#cpu, #memory, #temperature, #pulseaudio, #network, #idle_inhibitor, #custom-notification, #custom-clock {
+#cpu, #memory, #temperature, #pulseaudio, #wireplumber, #network, #idle_inhibitor, #custom-notification, #custom-media, #clock {
     padding: 0 6px;
     margin: 0;
 }
 
-#custom-clock {
+/* Asegura que el área del reloj sea sensible al mouse */
+#clock {
     color: #ffffff;
     font-weight: bold;
-    /* Un poco de espacio extra al final de la barra */
-    padding-right: 12px; 
+    margin-right: 15px; 
+    padding-right: 5px;
+    min-width: 60px; /* Le damos un área mínima para el hover */
+}
+
+/* Forzar visibilidad del tooltip */
+tooltip {
+    background-color: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(23, 147, 209, 0.5);
+    border-radius: 8px;
+}
+
+tooltip label {
+    font-family: "JetBrainsMono Nerd Font";
+    padding: 15px;
 }
 
 #custom-cava {
@@ -45,4 +59,21 @@ window#waybar {
     color: #e3dcdc; 
     margin: 3px 6px;
     border-radius: 4px;
+}
+
+#custom-arch {
+    color: #1793d1;
+    font-size: 18px;
+    padding-left: 1px;
+    padding-right: 1px;
+    margin-right: 1px;
+}
+
+#bluetooth, #hyprland-window {
+    padding: 0 6px;
+    color: #ffffff;
+}
+
+#bluetooth {
+    color: #1793d1;
 }

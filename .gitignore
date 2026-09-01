@@ -1,4 +1,39 @@
+# Media / archives
 *.iso
 *.mkv
 *.mp4
 *.zip
+
+# Secrets and personal data
+.env
+*.token
+*.key
+**/config.json
+!dotfiles/swaync/config.json
+
+# Browser / IDE / app state (never publish)
+Cursor/
+vivaldi/
+opera-gx/
+mozilla/
+chromium/
+google-chrome/
+BraveSoftware/
+discord/
+**/*discord-*
+
+# Caches and generated files
+.cache/
+**/.cache/
+**/colors-*.conf
+**/colors-*.jsonc
+!dotfiles/wal/templates/**
+
+# Backups and local overrides
+*.bak
+*.local
+hyprland.conf
+
+# OS junk
+.DS_Store
+Thumbs.db

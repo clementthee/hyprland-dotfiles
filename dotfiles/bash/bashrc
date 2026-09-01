@@ -1,0 +1,12 @@
+# ~/.bashrc
+[[ $- != *i* ]] && return
+
+PS1='[\u@\h \W]\$ '
+
+if command -v fastfetch >/dev/null 2>&1; then
+    if [ -f "$HOME/.cache/wal/colors-fastfetch.jsonc" ]; then
+        fastfetch --config "$HOME/.cache/wal/colors-fastfetch.jsonc"
+    else
+        fastfetch
+    fi
+fi
