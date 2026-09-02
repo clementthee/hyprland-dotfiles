@@ -17,9 +17,10 @@
         "wireplumber",
         "custom/media",
         "network",
-        "cpu",
-        "memory",
-        "temperature",
+        "group/system",
+        "custom/disk",
+        "custom/updates",
+        "custom/docker",
         "tray",
         "custom/notification",
         "clock"
@@ -64,19 +65,61 @@
     "cpu": {
         "interval": 5,
         "format": "{usage}% ",
-        "tooltip": false
+        "tooltip": true,
+        "tooltip-format": "CPU {usage}% — clic: btop | clic medio: menú sistema",
+        "on-click": "kitty -e btop",
+        "on-click-middle": "bash ~/.config/waybar/scripts/system-menu.sh"
     },
 
     "memory": {
         "interval": 5,
-        "format": "{}% "
+        "format": "{}% ",
+        "tooltip": true,
+        "tooltip-format": "RAM {percentage}% — clic: btop",
+        "on-click": "kitty -e btop"
     },
 
     "temperature": {
         "interval": 10,
         "critical-threshold": 80,
         "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""]
+        "format-icons": ["", "", ""],
+        "tooltip": true,
+        "tooltip-format": "Temperatura CPU — clic: btop",
+        "on-click": "kitty -e btop"
+    },
+
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "temperature"]
+    },
+
+    "custom/disk": {
+        "interval": 300,
+        "format": "󰋊 {}%",
+        "exec": "df / | awk 'NR==2 {gsub(/%/,\"\"); print $5}'",
+        "tooltip": true,
+        "tooltip-format": "Uso de disco en / — clic: Dolphin",
+        "on-click": "dolphin --select /",
+        "on-click-right": "kitty -e btop"
+    },
+
+    "custom/updates": {
+        "exec": "bash ~/.config/waybar/scripts/updates.sh",
+        "interval": 3600,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "kitty -e bash -c 'echo \"=== REPO ===\"; checkupdates 2>/dev/null; echo; echo \"=== AUR ===\"; yay -Qua 2>/dev/null; echo; read -p \"Enter para cerrar...\"'",
+        "on-click-right": "kitty -e bash -c 'yay -Syu'"
+    },
+
+    "custom/docker": {
+        "exec": "bash ~/.config/waybar/scripts/docker-status.sh",
+        "interval": 30,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "kitty -e bash -c 'docker ps -a; echo; read -p \"Enter para cerrar...\"'",
+        "on-click-right": "kitty -e bash -c 'docker compose ls 2>/dev/null || docker ps; echo; read -p \"Enter para cerrar...\"'"
     },
 
     "custom/media": {
@@ -152,6 +195,7 @@
     "custom/arch": {
         "format": "  ",
         "on-click": "wofi --show drun",
-        "tooltip": false
+        "on-click-middle": "bash ~/.config/waybar/scripts/system-menu.sh",
+        "tooltip-format": "Aplicaciones — clic medio: menú sistema"
     }
 }
