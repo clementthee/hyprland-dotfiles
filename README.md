@@ -53,7 +53,7 @@ sudo pacman -S hyprland hypridle hyprlock hyprshot waybar kitty wofi \
   ttf-jetbrains-mono-nerd bibata-cursor-theme qt6ct xsettingsd
 ```
 
-Opcionales según tu setup: `vivaldi`, `youtube-music-desktop-app*`, `wlogout`, `btop`, `nmtui`.
+Opcionales según tu setup: `vivaldi`, `youtube-music-desktop-app*`, `wlogout`, `btop`, `networkmanager-dmenu` (menú de red completo con Wofi).
 
 Consulta `packages.txt` para la lista completa de mi sistema.
 
@@ -75,6 +75,7 @@ Consulta `packages.txt` para la lista completa de mi sistema.
 | `Super + E` | Dolphin |
 | `Super + W` | Cambiar wallpaper |
 | `Super + L` | Bloquear (hyprlock) |
+| Clic en icono WiFi (Waybar) | Menú de red Wofi |
 | `Super + G` | YouTube Music (widget) |
 | `Print` | Captura de región |
 

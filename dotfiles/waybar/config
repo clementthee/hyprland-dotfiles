@@ -79,12 +79,15 @@
         "format-icons": ["", "", ""]
     },
 
-    "network": {
-        "interval": 5,
-        "format-wifi": " {signalStrength}%",
-        "format-ethernet": " ETH",
-        "format-disconnected": "⚠",
-        "on-click": "kitty -e nmtui"
+    "custom/media": {
+        "format": " {}",
+        "max-length": 30,
+        "interval": 2,
+        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+        "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null",
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "tooltip": true
     },
 
     "wireplumber": {
@@ -97,13 +100,15 @@
         "on-click": "pavucontrol"
     },
 
-    "custom/media": {
-        "format": "{}",
-        "max-length": 30,
-        "interval": 2,
-        "exec": "playerctl metadata --format '{{status}} {{artist}} - {{title}}' 2>/dev/null || echo Stopped",
-        "on-click": "playerctl play-pause",
-        "on-click-right": "playerctl next"
+    "network": {
+        "interval": 5,
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": " ETH",
+        "format-disconnected": "⚠ Sin red",
+        "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "Ethernet conectado",
+        "tooltip-format-disconnected": "Sin conexión de red",
+        "on-click": "bash -c 'command -v networkmanager_dmenu >/dev/null && networkmanager_dmenu || bash ~/.config/waybar/scripts/wifi-menu.sh'"
     },
 
     "custom/notification": {

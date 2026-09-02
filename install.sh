@@ -22,7 +22,7 @@ link_or_copy() {
 
 echo "==> Instalando dotfiles en $CONFIG"
 
-for dir in hypr waybar kitty wofi gtk-3.0 gtk-4.0 xsettingsd qt6ct swaync wal; do
+for dir in hypr waybar networkmanager-dmenu kitty wofi gtk-3.0 gtk-4.0 xsettingsd qt6ct swaync wal; do
     if [ -d "$DOTFILES/$dir" ]; then
         link_or_copy "$DOTFILES/$dir" "$CONFIG/$dir"
     fi
