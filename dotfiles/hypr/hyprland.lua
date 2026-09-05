@@ -31,8 +31,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync")
-    hl.exec_cmd("nm-applet")
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("~/fix_screens.sh")
     hl.timer(function()
         hl.exec_cmd("~/cambiar_fondo.sh")
@@ -49,7 +50,7 @@ hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("HYPRCURSOR_SIZE", "20")
-hl.env("HYPRSHOT_DIR", "$HOME/Pictures/Screenshots")
+hl.env("HYPRSHOT_DIR", "~/Pictures/Screenshots")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -----------------------
@@ -82,7 +83,7 @@ hl.config({
         rounding = 10,
         rounding_power = 2,
         active_opacity = 1.0,
-        inactive_opacity = 0.92,
+        inactive_opacity = 1.0,
         shadow = {
             enabled = true,
             range = 4,
@@ -156,12 +157,16 @@ hl.device({
 
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("vivaldi --app=https://www.youtube.com"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("vivaldi"))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("vivaldi --app=https://web.whatsapp.com"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/pwa_toggle.sh hnpfjngllnobngcgfapefoaidbinmjnm whatsapp"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/pwa_toggle.sh cifhbcnohmdccbgoicgdjpfamggdegmo teams"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/logout.sh"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/logout.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/cliphist-menu.sh"))
+hl.bind(mainMod .. " + CTRL + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("cliphist wipe"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
@@ -172,6 +177,7 @@ hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/music_to
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("kitty btop"))
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("mangohud --dlsym"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("wlogout -b 2"))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("opera-gx"))
 
@@ -255,11 +261,36 @@ hl.window_rule({
 
 hl.window_rule({
     name = "youtube-music-widget",
-    match = { initial_class = "YouTube Music Desktop App" },
+    match = { class = "vivaldi-cinhimbnkkaeohfgghhklpknlkffjgod-Default" },
     float = true,
     size = { 450, 650 },
     move = { 15, 55 },
     workspace = "special:music",
+})
+
+hl.window_rule({
+    name = "whatsapp-widget",
+    match = { class = "vivaldi-hnpfjngllnobngcgfapefoaidbinmjnm-Default" },
+    float = true,
+    size = { 400, 700 },
+    move = { 15, 55 },
+    workspace = "special:whatsapp",
+})
+
+hl.window_rule({
+    name = "teams-widget",
+    match = { class = "vivaldi-cifhbcnohmdccbgoicgdjpfamggdegmo-Default" },
+    float = true,
+    size = { 500, 700 },
+    move = { 15, 55 },
+    workspace = "special:teams",
+})
+
+hl.window_rule({
+    name = "steam-no-decor",
+    match = { class = "steam_app_" },
+    fullscreen = true,
+    border_size = 0,
 })
 
 hl.layer_rule({

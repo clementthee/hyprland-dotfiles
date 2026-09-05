@@ -21,6 +21,8 @@
         "custom/disk",
         "custom/updates",
         "custom/docker",
+        "custom/gamemode",
+        "custom/gpu",
         "tray",
         "custom/notification",
         "clock"
@@ -96,12 +98,27 @@
 
     "custom/disk": {
         "interval": 300,
-        "format": "󰋊 {}%",
-        "exec": "df / | awk 'NR==2 {gsub(/%/,\"\"); print $5}'",
+        "exec": "bash ~/.config/waybar/scripts/disk-usage.sh",
+        "return-type": "json",
         "tooltip": true,
-        "tooltip-format": "Uso de disco en / — clic: Dolphin",
-        "on-click": "dolphin --select /",
-        "on-click-right": "kitty -e btop"
+        "on-click": "bash ~/.config/hypr/scripts/cleanup-disk.sh",
+        "on-click-right": "dolphin --select /"
+    },
+
+    "custom/gamemode": {
+        "exec": "bash ~/.config/waybar/scripts/gamemode.sh",
+        "interval": 5,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "notify-send Gamemode \"$(gamemoded -s 2>&1)\""
+    },
+
+    "custom/gpu": {
+        "exec": "bash ~/.config/waybar/scripts/gpu-temp.sh",
+        "interval": 10,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "corectrl 2>/dev/null || kitty -e bash -c 'sensors; read'"
     },
 
     "custom/updates": {

@@ -55,6 +55,28 @@ window#waybar {
     color: #1793d1;
 }
 
+#custom-disk.disk-warn {
+    color: #e06c75;
+    font-weight: bold;
+}
+
+#custom-gamemode.gamemode-on {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+#custom-gpu.gpu-hot {
+    color: #e06c75;
+}
+
+#custom-gpu.gpu-ok {
+    color: #ffffff;
+}
+
+#custom-gamemode, #custom-gpu {
+    padding: 0 6px;
+}
+
 #group-system {
     padding: 0 2px;
 }

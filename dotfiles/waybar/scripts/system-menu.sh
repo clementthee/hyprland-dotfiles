@@ -13,7 +13,7 @@ WOFI_OPTS=(
     --hide-scroll
 )
 
-menu=$'btop — monitor del sistema\nhtop — procesos\nActualizaciones (yay)\nDocker — contenedores\nDolphin — archivos\nGamemode — estado\nCerrar'
+menu=$'btop — monitor del sistema\nhtop — procesos\nActualizaciones (yay)\nDocker — contenedores\nLimpiar disco\nDolphin — archivos\nGamemode — estado\nCerrar'
 
 choice=$(printf '%s\n' "$menu" | wofi "${WOFI_OPTS[@]}") || exit 0
 
@@ -22,6 +22,7 @@ case "$choice" in
     "htop — procesos") kitty -e htop ;;
     "Actualizaciones (yay)") kitty -e bash -c 'yay -Qu; echo; read -p "Enter para cerrar..."' ;;
     "Docker — contenedores") kitty -e bash -c 'docker ps -a; echo; read -p "Enter para cerrar..."' ;;
+    "Limpiar disco") kitty -e bash -c 'bash ~/.config/hypr/scripts/cleanup-disk.sh; read -p "Enter para cerrar..."' ;;
     "Dolphin — archivos") dolphin ;;
     "Gamemode — estado")
         if command -v gamemoded >/dev/null 2>&1; then
