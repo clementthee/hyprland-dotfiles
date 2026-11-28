@@ -13,7 +13,7 @@
 # wireplumber: click → volume-menu.sh | middle → pwvucontrol | right → volume-mute.sh
 #   ES: Medio pwvucontrol — entrada Jabra alsa_input; no Monitor, pilas cuate
 #
-# volume-menu.sh (Wofi "Audio"):
+# volume-menu.sh (fuzzel "Audio"):
 #   Línea 1 = estado (vol salida/mic + dispositivo) — solo info, no acción
 #   Salidas / Entradas con * = default; sin separadores ─── seleccionables
 #   Arreglar auriculares = USB + jack TRRS (usb-headset-fix.sh)
