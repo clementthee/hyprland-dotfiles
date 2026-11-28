@@ -1,92 +1,65 @@
-# Arch Linux + Hyprland Dotfiles
+# Arch Linux + Hyprland dotfiles
 
-Configuración pública de mi entorno **Arch Linux + Hyprland (Wayland)**. Pensada para clonar, instalar y adaptar a tu hardware.
+Lightweight, event-driven Hyprland desktop (Lua config) for a small desktop PC — built to idle at ~1 % CPU while keeping a "glass" look with wallpaper-driven colors.
+Escritorio Hyprland ligero y orientado a eventos: casi sin consumo en reposo, con colores que cambian con el fondo.
 
-## Especificaciones de referencia
+| | |
+|---|---|
+| WM | Hyprland 0.57+ (`hyprland.lua`), started with uwsm |
+| Bar | Waybar (native modules, no polling scripts) |
+| Launcher / menus | **fuzzel** (`Super` alone or `Super+R`; all dmenu menus go through `hypr/scripts/menu.sh`) |
+| Notifications | SwayNC (systemd user unit) |
+| Wallpaper + colors | awww + pywal; window border, kitty and fuzzel follow the wallpaper (`wal-post.sh`) |
+| Audio | PipeWire/WirePlumber with one drop-in (`50-audio.conf`): USB > Bluetooth > front jack > HDMI, no scripts |
+| Widgets | WhatsApp / YouTube Music as floating Vivaldi apps in special workspaces (`widget.sh`) |
+| Reference hardware | Lenovo ThinkCentre M75q Gen 2, Ryzen 5 PRO 5650GE, 1366x768 |
 
-- **Hardware:** Lenovo ThinkCentre (Ryzen 5 PRO 5650GE)
-- **WM:** Hyprland 0.55+ (`hyprland.lua`)
-- **Barra:** Waybar
-- **Terminal:** Kitty + pywal
-- **Lanzador:** Wofi
-- **Notificaciones:** SwayNC
-
-## Estructura
-
-```
-dotfiles/
-├── hypr/           # Hyprland, hyprlock, hypridle, scripts
-├── waybar/         # Barra superior + cava
-├── kitty/          # Terminal
-├── wofi/           # Lanzador
-├── gtk-3.0/        # Tema GTK
-├── gtk-4.0/
-├── xsettingsd/     # Cursor y fuentes X11
-├── qt6ct/          # Tema Qt6
-├── swaync/         # Notificaciones
-├── wal/templates/  # Plantilla fastfetch para pywal
-├── mimeapps.list   # Apps por defecto (Dolphin, Gwenview, mpv, etc.)
-└── bash/bashrc     # fastfetch al abrir terminal
-cambiar_fondo.sh    # Rotación de wallpapers (awww + pywal)
-fix_screens.sh      # Reinicia xdg-desktop-portal
-install.sh          # Enlaza configs a ~/.config
-packages.txt        # Lista de paquetes de referencia
-```
-
-## Instalación rápida
+## Install
 
 ```bash
 git clone https://github.com/clementthee/hyprland-dotfiles.git
 cd hyprland-dotfiles
-./install.sh
+sudo pacman -S --needed - < packages.txt     # see the list first
+./install.sh --dry-run                       # nothing is changed
+./install.sh                                 # symlinks into ~/.config (existing files are backed up as *.bak-<date>)
+./install.sh --system                        # optional: /etc tweaks (journald/coredump limits, CPU EPP, paccache timer, btrfs scrub)
 ```
 
-### Dependencias principales
+Then put wallpapers in `~/Pictures/Wallpapers/` (and `lockscreen.png` for hyprlock), run `wal -i <image> -n` once, and log out/in.
 
-Instala al menos estos paquetes (AUR marcado con `*`):
+### Adapt to your hardware
+- `dotfiles/wireplumber/50-audio.conf` — device names (`pactl list cards short`).
+- `dotfiles/waybar/config` — GPU `hwmon-path-abs` of the temperature module.
+- `dotfiles/hypr/hyprland.lua` — monitors, Vivaldi app IDs of the widgets (`widget.sh <name> <app-id>`).
+- `dotfiles/hypr/tools/` — one-off audio diagnostics and setup helpers (ThinkCentre specific).
 
-```bash
-sudo pacman -S hyprland hypridle hyprlock hyprshot waybar kitty wofi \
-  swaync awww python-pywal fastfetch cava playerctl wireplumber \
-  network-manager-applet blueman polkit-gnome brightnessctl \
-  grim slurp wl-clipboard jq dolphin gwenview okular mpv ark \
-  ttf-jetbrains-mono-nerd bibata-cursor-theme qt6ct xsettingsd
+## Layout
+
+```
+dotfiles/
+  hypr/            hyprland.lua, hypridle, hyprlock, scripts/ (daily) and tools/ (one-off)
+  waybar/          config, style.css, scripts/ (cava, updates, menus)
+  fuzzel/          fuzzel.ini (+ generated colors.ini)
+  kitty/ swaync/ networkmanager-dmenu/ gtk-3.0/ gtk-4.0/ qt6ct/ xsettingsd/
+  wireplumber/     50-audio.conf
+  systemd/user/    wallpaper.timer (5 min), updates-check.timer (6 h)
+  gamemode.ini
+system/etc/        tmpfiles, journald/coredump limits, paccache override
+docs/              INDICE.txt (script map), WAYBAR-NOTAS.txt
 ```
 
-Opcionales según tu setup: `vivaldi`, `youtube-music-desktop-app*`, `wlogout`, `btop`, `networkmanager-dmenu` (menú de red completo con Wofi).
+## Key bindings
+| Keys | Action |
+|---|---|
+| `Super` (alone) / `Super+R` | Launcher (fuzzel) |
+| `Super+V` | Clipboard history |
+| `Super+W` | New wallpaper (+ border/kitty/fuzzel colors) |
+| `Super+A` / `Super+G` | WhatsApp / YouTube Music widgets |
+| `Super+N` | Quick audio menu |
+| Waybar: volume | click: pwvucontrol · middle: quick menu · right: mute |
+| Waybar: network | click: networkmanager-dmenu · right: nmtui |
 
-Consulta `packages.txt` para la lista completa de mi sistema.
+## Privacy
+No browser profiles, tokens or personal paths are included. Dev services (docker, postgres, ollama) are never enabled at boot.
 
-### Después de instalar
-
-1. Pon wallpapers en `~/Pictures/Wallpapers/`
-2. Pon `lockscreen.png` en la misma carpeta (usado por hyprlock)
-3. Ejecuta una vez: `wal -i ~/Pictures/Wallpapers/tu_fondo.jpg -n` para generar colores
-4. **Cierra sesión** y vuelve a entrar (Hyprland carga `hyprland.lua` al iniciar)
-
-> Los monitores están en modo `auto`. Si tienes setup multi-monitor, edita `dotfiles/hypr/hyprland.lua`.
-
-## Atajos destacados
-
-| Atajo | Acción |
-|-------|--------|
-| `Super + Q` | Terminal (kitty) |
-| `Super + R` | Wofi |
-| `Super + E` | Dolphin |
-| `Super + W` | Cambiar wallpaper |
-| `Super + L` | Bloquear (hyprlock) |
-| Clic en icono WiFi (Waybar) | Menú de red Wofi |
-| `Super + G` | YouTube Music (widget) |
-| `Print` | Captura de región |
-
-## Privacidad
-
-Este repo **no incluye**:
-
-- Configs de navegadores, Cursor, Discord u otras apps con datos de sesión
-- Tokens, claves API ni rutas personales (se usan `$HOME` o se configuran al instalar)
-- Entradas `.desktop` locales ni handlers de Discord personalizados
-
-## Licencia
-
-Uso libre. Si te sirve, una estrella en GitHub ayuda.
+MIT licensed — use freely.

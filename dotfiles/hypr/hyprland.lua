@@ -1,9 +1,16 @@
--- Hyprland Lua config (migrado desde hyprland.conf)
+-- =============================================================================
+-- hyprland.lua — Main Hyprland config (Arch Linux, dotfiles ~/.config/hypr)
+-- EN: Monitors, autostart, keybinds, window rules (Steam, WhatsApp PWA, Vivaldi).
+-- ES (GT dotfiles): Config maestra — AOC 1366x768, Super+A WhatsApp, audio/mic,
+--     Vivaldi al boot; revisa hypr/scripts/ pa' cada truco, cuate.
 -- https://wiki.hypr.land/Configuring/Start/
+-- =============================================================================
 
 ------------------
 ---- MONITORS ----
 ------------------
+-- EN: Auto layout — currently AOC 1366x768 HDMI-A-1; add named outputs here if dual-head.
+-- ES (GT): Monitores auto — hoy AOC chucho HDMI-A-1; si metes otro bafle, pon reglas aca, de ley.
 
 hl.monitor({
     output = "",
@@ -18,28 +25,26 @@ hl.monitor({
 
 local terminal = "kitty"
 local fileManager = "dolphin"
-local menu = "wofi --show drun"
+local menu = "pkill -x fuzzel || fuzzel"
 local mainMod = "SUPER"
 
 -------------------
 ---- AUTOSTART ----
 -------------------
 
+-- Only what the desktop needs to function. Everything else (browsers, Bluetooth
+-- applet, KDE Connect, GameMode, ...) starts on demand: from fuzzel, or via D-Bus
+-- activation when something asks for it. Session env is already imported by uwsm.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")  -- password dialogs (pkexec)
+    hl.exec_cmd("awww-daemon")                                                -- wallpaper backend
+    hl.exec_cmd("waybar")                                                     -- bar
+    hl.exec_cmd("systemctl --user start swaync.service")                      -- notifications (systemd restarts it)
+    hl.exec_cmd("hypridle")                                                   -- dim / lock / DPMS
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")                -- clipboard history (Super+V)
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("~/fix_screens.sh")
-    hl.timer(function()
-        hl.exec_cmd("~/cambiar_fondo.sh")
-    end, { timeout = 1000, type = "oneshot" })
-    hl.exec_cmd("vivaldi")
-    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("systemctl --user start wallpaper.timer")                     -- wallpaper rotation
+    hl.exec_cmd("bash ~/.config/hypr/scripts/hyprsunset-schedule.sh")         -- night filter 20:00-07:00
 end)
 
 -------------------------------
@@ -52,6 +57,7 @@ hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("HYPRCURSOR_SIZE", "20")
 hl.env("HYPRSHOT_DIR", "~/Pictures/Screenshots")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("GTK_THEME", "Adwaita:dark")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -111,8 +117,16 @@ hl.config({
     },
 
     misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo = false,
+        force_default_wallpaper = 0,        -- awww draws the wallpaper; skip the built-in one
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+        mouse_move_enables_dpms = true,     -- wake the monitor after hypridle DPMS off
+        key_press_enables_dpms = true,
+    },
+
+    ecosystem = {
+        no_update_news = true,
+        no_donation_nag = true,
     },
 
     input = {
@@ -123,6 +137,9 @@ hl.config({
         kb_rules = "",
         follow_mouse = 1,
         sensitivity = 0,
+        accel_profile = "adaptive",
+        repeat_rate = 25,
+        repeat_delay = 300,
         touchpad = {
             natural_scroll = false,
         },
@@ -147,18 +164,34 @@ hl.gesture({
 })
 
 hl.device({
-    name = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name = "dakai-2.4g-dongle-mouse",
+    sensitivity = 0,
+    accel_profile = "adaptive",
+    scroll_factor = 1.0,
+})
+
+hl.device({
+    name = "2.4g-wireless-mouse",
+    sensitivity = 0,
+    accel_profile = "adaptive",
+    scroll_factor = 1.0,
 })
 
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
 
-hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("vivaldi --app=https://www.youtube.com"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("vivaldi"))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/pwa_toggle.sh hnpfjngllnobngcgfapefoaidbinmjnm whatsapp"))
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/pwa_toggle.sh cifhbcnohmdccbgoicgdjpfamggdegmo teams"))
+---- PLAYER ZONE keyboard notes ----
+-- Modo Windows: Fn+Tab (3s). Si Super no responde: Fn+Win (desbloquear).
+-- Ins = Insert; Fn+Ins = RGB (hardware). Sin tecla Print.
+-- Capturas: Super+Shift+S (región), Super+Ctrl+S (monitor), Super+Ctrl+Shift+S (ventana).
+-- special:magic: Super+Alt+S / Super+Shift+Alt+S
+
+-- Vivaldi / YouTube app
+-- ES (GT): Navegador con wrapper; Super+A = WhatsApp widget (widget.sh)
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("vivaldi-stable --app=https://www.youtube.com"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("vivaldi-stable"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/widget.sh whatsapp hnpfjngllnobngcgfapefoaidbinmjnm"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/logout.sh"))
@@ -168,22 +201,28 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/cliphist
 hl.bind(mainMod .. " + CTRL + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("cliphist wipe"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+-- Super pressed and released alone also opens the launcher
+hl.bind(mainMod .. " + Super_L", hl.dsp.exec_cmd(menu), { release = true })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/cambiar_fondo.sh"))
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/music_toggle.sh"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper.sh"))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/widget.sh music cinhimbnkkaeohfgghhklpknlkffjgod"))
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/steam_toggle.sh"))
+hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/hyprsunset-toggle.sh"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("bash ~/.config/waybar/scripts/volume-menu.sh"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("kitty btop"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("mangohud --dlsym"))
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/mouse-profile-toggle.sh"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("wlogout -b 2"))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("opera-gx"))
 
-hl.bind("Print", hl.dsp.exec_cmd('hyprshot -m region -o ~/Pictures/Screenshots && notify-send "Captura Guardada" "La imagen está en tu carpeta de Screenshots" -i camera-photo'))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
-hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('hyprshot -m region -o ~/Pictures/Screenshots && notify-send "Captura Guardada" "La imagen está en tu carpeta de Screenshots" -i camera-photo'))
+hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
+hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"))
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -208,26 +247,38 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + ALT + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + ALT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + mouse:274", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind(mainMod .. " + mouse:275", hl.dsp.exec_cmd("playerctl next"))
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/volume-osd.sh up"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/volume-osd.sh down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/volume-osd.sh mute"), { locked = true, repeating = true })
+-- EN: Hardware mic mute — default source (Jabra or browser-mic-sink.monitor)
+-- ES (GT): Tecla mic mute — silencia la entrada default; pilas si grabas en web
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/brightness-osd.sh up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/brightness-osd.sh down"), { locked = true, repeating = true })
 
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl -a next"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl -a play-pause"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl -a play-pause"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl -a previous"), { locked = true })
+
+-- PLAYER ZONE Fn+F1-F4 (modo Windows; keycodes XF86 estándar)
+hl.bind("XF86Explorer", hl.dsp.exec_cmd("dolphin"))
+-- EN: Fn keys — Home = Vivaldi; Mail = WhatsApp PWA toggle (same as Super+A)
+-- ES (GT oriente): Tecla correo = WhatsApp flotante en monitor del cursor, chilero
+hl.bind("XF86HomePage", hl.dsp.exec_cmd("vivaldi-stable"))
+hl.bind("XF86Mail", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/widget.sh whatsapp hnpfjngllnobngcgfapefoaidbinmjnm"))
+hl.bind("XF86Calculator", hl.dsp.exec_cmd("sh -c 'command -v kcalc >/dev/null && exec kcalc || exec galculator || exec gnome-calculator || notify-send Calculator \"Instala kcalc o galculator\"'"))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -259,42 +310,57 @@ hl.window_rule({
     float = true,
 })
 
+-- Widgets (Super+A WhatsApp, Super+G Music): floating, fixed size/position, each in
+-- its own special workspace so toggling is a single dispatch (scripts/widget.sh).
 hl.window_rule({
     name = "youtube-music-widget",
     match = { class = "vivaldi-cinhimbnkkaeohfgghhklpknlkffjgod-Default" },
     float = true,
-    size = { 450, 650 },
-    move = { 15, 55 },
-    workspace = "special:music",
+    workspace = "special:music silent",
+    size = { 480, 620 },
+    move = { 40, 40 },
 })
 
 hl.window_rule({
     name = "whatsapp-widget",
     match = { class = "vivaldi-hnpfjngllnobngcgfapefoaidbinmjnm-Default" },
     float = true,
-    size = { 400, 700 },
-    move = { 15, 55 },
-    workspace = "special:whatsapp",
+    workspace = "special:whatsapp silent",
+    size = { 880, 680 },
+    move = { 40, 40 },
 })
 
 hl.window_rule({
-    name = "teams-widget",
-    match = { class = "vivaldi-cifhbcnohmdccbgoicgdjpfamggdegmo-Default" },
+    name = "steam-client",
+    match = { class = "^steam$" },
+    workspace = "5",
+})
+
+hl.window_rule({
+    name = "taskbar-hero-decor",
+    match = { class = "steam_app_3678970" },
+    border_size = 0,
+    rounding = 0,
+    border_color = { colors = { "rgba(00000000)", "rgba(00000000)" } },
+    no_shadow = true,
+    decorate = false,
     float = true,
-    size = { 500, 700 },
-    move = { 15, 55 },
-    workspace = "special:teams",
+    no_initial_focus = true,
+    focus_on_activate = false,
 })
 
 hl.window_rule({
     name = "steam-no-decor",
-    match = { class = "steam_app_" },
+    match = { class = "^steam_app_(?!3678970)" },
     fullscreen = true,
     border_size = 0,
 })
 
-hl.layer_rule({
-    name = "blur-waybar",
-    match = { namespace = "^waybar$" },
-    blur = true,
+hl.window_rule({
+    name = "pwvucontrol-panel",
+    match = { class = "pwvucontrol" },
+    float = true,
+    size = { 520, 680 },
+    center = true,
 })
+

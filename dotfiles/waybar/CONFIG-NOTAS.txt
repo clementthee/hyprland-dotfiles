@@ -1,0 +1,37 @@
+# waybar/config — JSON no admite comentarios; notas aqui (EN + ES GT dotfiles)
+#
+# EN: Main bar config. ES: Barra superior Hyprland — lee esto junto a config.
+#
+# modules-left:  custom/arch | workspaces | group/audio (cava, media, wireplumber)
+#   custom/cava: cava.py usa pulse+autosens; anima con MPRIS o cualquier sink-input (Vivaldi)
+#   ES: Izquierda — workspaces + volumen/musica; clic volumen → volume-menu.sh (mic USB, vocaroo, WhatsApp no)
+#
+# modules-center: hyprland/window (title, max 28 chars, separate-outputs)
+#
+# modules-right: connectivity (bt, net) | system (cpu, ram, temp) | tools | gaming | tray | clock
+#
+# wireplumber: click → volume-menu.sh | middle → pwvucontrol | right → volume-mute.sh
+#   ES: Medio pwvucontrol — entrada Jabra alsa_input; no Monitor, pilas cuate
+#
+# volume-menu.sh (Wofi "Audio"):
+#   Línea 1 = estado (vol salida/mic + dispositivo) — solo info, no acción
+#   Salidas / Entradas con * = default; sin separadores ─── seleccionables
+#   Arreglar auriculares = USB + jack TRRS (usb-headset-fix.sh)
+#   Más opciones… = pro-audio/mic web si hay USB, HFP si BT, HDA status, diagnose
+#
+# ThinkCentre ALC222 combo TRRS (1 jack frontal):
+#   PipeWire: wireplumber 52-alc222-front-duplex + usb-headset-fix (USB Jabra ↔ frontal)
+#   Mic TRRS: kernel HDA → sudo hypr/tools/audio/setup-alc222-hda.sh apply|next + reboot
+#   Prueba: menú "Prueba audio E/S" → audio-selftest.sh
+#   Tras cambiar model HDA: alc222-wp-resync.sh
+#
+# Checklist E/S (después de reboot con model HDA):
+#   1. audio-selftest.sh → tono + mic > -45 dB hablando al TRRS
+#   2. Jabra USB: enchufar → Arreglar USB (mic) → default alsa_input.usb-*
+#   3. Desenchufar Jabra → Arreglar jack frontal → alsa_input.pci-…
+#   4. Vivaldi: browser-mic-test.sh --watch al grabar / vocaroo en menú
+#   5. Si 6 models fallan: sudo setup-alc222-hda.sh install-lts → boot LTS → next
+#
+# custom/arch: middle-click → system-menu.sh (logout, cleanup, reload)
+#
+# Tooltip mic/salida documentado en volume-menu.sh header.

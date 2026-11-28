@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Cierra Hyprland y vuelve al gestor de login (SDDM).
-# Con uwsm NO usar hyprctl dispatch exit — deja pantalla negra.
+# =============================================================================
+# logout.sh — Exit Hyprland → SDDM (Super+M)
+# EN: Uses uwsm stop when on hyprland-uwsm; never bare hyprctl exit (black screen).
+# ES (GT): Cerrar sesion sin pantalla negra — uwsm stop si aplica; pilas con SDDM, cuate.
+# =============================================================================
 
 if [ "${DESKTOP_SESSION:-}" = "hyprland-uwsm" ] \
     || systemctl --user is-active --quiet 'wayland-wm@hyprland.desktop.service' 2>/dev/null; then

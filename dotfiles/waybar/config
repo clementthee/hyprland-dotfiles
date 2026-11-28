@@ -5,42 +5,32 @@
     "spacing": 4,
     "modules-left": [
         "custom/arch",
-        "custom/cava",
-        "hyprland/workspaces"
+        "hyprland/workspaces",
+        "group/audio"
     ],
     "modules-center": [
         "hyprland/window"
     ],
     "modules-right": [
-        "idle_inhibitor",
-        "bluetooth",
-        "wireplumber",
-        "custom/media",
-        "network",
+        "group/connectivity",
         "group/system",
-        "custom/disk",
-        "custom/updates",
-        "custom/docker",
-        "custom/gamemode",
-        "custom/gpu",
+        "group/tools",
+        "group/gaming",
         "tray",
         "custom/notification",
         "clock"
     ],
-
     "hyprland/workspaces": {
         "disable-scroll": true,
         "all-outputs": true,
         "format": "{name}",
         "on-click": "activate"
     },
-
     "hyprland/window": {
         "format": "{}",
-        "max-length": 20,
+        "max-length": 28,
         "separate-outputs": true
     },
-
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
@@ -48,7 +38,6 @@
             "deactivated": ""
         }
     },
-
     "clock": {
         "format": "{:%I:%M %p}  ",
         "format-alt": "{:%A, %d de %B de %Y}  ",
@@ -63,114 +52,115 @@
         },
         "on-click-right": "mode"
     },
-
     "cpu": {
-        "interval": 5,
+        "interval": 10,
         "format": "{usage}% ",
         "tooltip": true,
         "tooltip-format": "CPU {usage}% — clic: btop | clic medio: menú sistema",
         "on-click": "kitty -e btop",
         "on-click-middle": "bash ~/.config/waybar/scripts/system-menu.sh"
     },
-
     "memory": {
-        "interval": 5,
+        "interval": 10,
         "format": "{}% ",
         "tooltip": true,
         "tooltip-format": "RAM {percentage}% — clic: btop",
         "on-click": "kitty -e btop"
     },
-
     "temperature": {
-        "interval": 10,
+        "interval": 15,
         "critical-threshold": 80,
         "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""],
+        "format-icons": [
+            "",
+            "",
+            ""
+        ],
         "tooltip": true,
         "tooltip-format": "Temperatura CPU — clic: btop",
         "on-click": "kitty -e btop"
     },
-
+    "group/audio": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/cava",
+            "mpris",
+            "wireplumber"
+        ]
+    },
+    "group/connectivity": {
+        "orientation": "horizontal",
+        "modules": [
+            "idle_inhibitor",
+            "bluetooth",
+            "network"
+        ]
+    },
     "group/system": {
         "orientation": "horizontal",
-        "modules": ["cpu", "memory", "temperature"]
+        "modules": [
+            "cpu",
+            "memory",
+            "temperature"
+        ]
     },
-
-    "custom/disk": {
-        "interval": 300,
-        "exec": "bash ~/.config/waybar/scripts/disk-usage.sh",
-        "return-type": "json",
-        "tooltip": true,
-        "on-click": "bash ~/.config/hypr/scripts/cleanup-disk.sh",
-        "on-click-right": "dolphin --select /"
+    "group/tools": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/docker",
+            "disk",
+            "custom/updates"
+        ]
     },
-
-    "custom/gamemode": {
-        "exec": "bash ~/.config/waybar/scripts/gamemode.sh",
-        "interval": 5,
-        "return-type": "json",
-        "tooltip": true,
-        "on-click": "notify-send Gamemode \"$(gamemoded -s 2>&1)\""
+    "group/gaming": {
+        "orientation": "horizontal",
+        "modules": [
+            "gamemode",
+            "custom/steam",
+            "temperature#gpu"
+        ]
     },
-
-    "custom/gpu": {
-        "exec": "bash ~/.config/waybar/scripts/gpu-temp.sh",
-        "interval": 10,
-        "return-type": "json",
-        "tooltip": true,
-        "on-click": "corectrl 2>/dev/null || kitty -e bash -c 'sensors; read'"
+    "custom/steam": {
+        "format": "󰓓",
+        "tooltip-format": "Steam — clic: mostrar/ocultar | clic der: biblioteca | Super+Shift+G",
+        "on-click": "bash ~/.config/hypr/scripts/steam_toggle.sh",
+        "on-click-right": "steam steam://open/games"
     },
-
     "custom/updates": {
-        "exec": "bash ~/.config/waybar/scripts/updates.sh",
-        "interval": 3600,
+        "exec": "cat ~/.cache/waybar-updates.json 2>/dev/null || echo '{\"text\":\"\"}'",
+        "interval": "once",
         "return-type": "json",
         "tooltip": true,
         "on-click": "kitty -e bash -c 'echo \"=== REPO ===\"; checkupdates 2>/dev/null; echo; echo \"=== AUR ===\"; yay -Qua 2>/dev/null; echo; read -p \"Enter para cerrar...\"'",
-        "on-click-right": "kitty -e bash -c 'yay -Syu'"
+        "on-click-right": "kitty -e bash -c 'yay -Syu'",
+        "signal": 8
     },
-
-    "custom/docker": {
-        "exec": "bash ~/.config/waybar/scripts/docker-status.sh",
-        "interval": 30,
-        "return-type": "json",
-        "tooltip": true,
-        "on-click": "kitty -e bash -c 'docker ps -a; echo; read -p \"Enter para cerrar...\"'",
-        "on-click-right": "kitty -e bash -c 'docker compose ls 2>/dev/null || docker ps; echo; read -p \"Enter para cerrar...\"'"
-    },
-
-    "custom/media": {
-        "format": " {}",
-        "max-length": 30,
-        "interval": 2,
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-        "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null",
-        "on-click": "playerctl play-pause",
-        "on-click-right": "playerctl next",
-        "tooltip": true
-    },
-
     "wireplumber": {
-        "interval": 3,
         "format": "{icon} {volume}%",
         "format-muted": "",
         "format-icons": {
-            "default": ["", "", ""]
+            "default": [
+                "",
+                "",
+                ""
+            ]
         },
-        "on-click": "pavucontrol"
+        "tooltip-format": "Clic: pwvucontrol | Medio: menú rápido de salida/mic | Der: mute salida",
+        "on-click": "bash ~/.config/waybar/scripts/pwvucontrol-launch.sh",
+        "on-click-middle": "bash ~/.config/waybar/scripts/volume-menu.sh",
+        "on-click-right": "bash ~/.config/waybar/scripts/volume-mute.sh"
     },
-
     "network": {
-        "interval": 5,
+        "interval": 30,
         "format-wifi": " {signalStrength}%",
         "format-ethernet": " ETH",
         "format-disconnected": "⚠ Sin red",
-        "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%)",
-        "tooltip-format-ethernet": "Ethernet conectado",
-        "tooltip-format-disconnected": "Sin conexión de red",
-        "on-click": "bash -c 'command -v networkmanager_dmenu >/dev/null && networkmanager_dmenu || bash ~/.config/waybar/scripts/wifi-menu.sh'"
+        "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%) — Clic: menú de redes",
+        "tooltip-format-ethernet": "Ethernet conectado — Clic: menú de redes",
+        "tooltip-format-disconnected": "Sin conexión — Clic: menú de redes",
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "kitty -e nmtui"
     },
-
     "custom/notification": {
         "tooltip": false,
         "format": "{icon}",
@@ -186,15 +176,15 @@
         "on-click": "swaync-client -t -sw",
         "escape": true
     },
-
     "custom/cava": {
         "exec": "python3 ~/.config/waybar/scripts/cava.py",
         "format": "{}",
-        "on-click": "bash ~/.config/hypr/scripts/music_toggle.sh"
+        "min-length": 8,
+        "tooltip": false,
+        "on-click": "bash ~/.config/hypr/scripts/widget.sh music cinhimbnkkaeohfgghhklpknlkffjgod"
     },
-
     "bluetooth": {
-        "interval": 10,
+        "interval": 60,
         "format": " {status}",
         "format-disabled": "",
         "format-connected": " {device_alias}",
@@ -203,16 +193,70 @@
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "on-click": "blueman-manager"
     },
-
     "tray": {
         "icon-size": 16,
         "spacing": 8
     },
-
     "custom/arch": {
         "format": "  ",
-        "on-click": "wofi --show drun",
+        "on-click": "pkill -x fuzzel || fuzzel",
         "on-click-middle": "bash ~/.config/waybar/scripts/system-menu.sh",
-        "tooltip-format": "Aplicaciones — clic medio: menú sistema"
+        "tooltip-format": "Clic: Wofi apps | Medio: menú sistema | Super+N: audio"
+    },
+    "disk": {
+        "interval": 300,
+        "format": "󰋊 {percentage_used}%",
+        "states": {
+            "warning": 85
+        },
+        "tooltip-format": "Disco /: {used} de {total} ({percentage_used}%) — clic: limpiar | clic der: Dolphin",
+        "on-click": "bash ~/.config/hypr/scripts/cleanup-disk.sh",
+        "on-click-right": "dolphin --select /",
+        "paths": [
+            "/"
+        ]
+    },
+    "temperature#gpu": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.0/hwmon",
+        "input-filename": "temp1_input",
+        "interval": 10,
+        "critical-threshold": 80,
+        "format": "󰢮 {temperatureC}°C",
+        "tooltip-format": "GPU AMD {temperatureC}°C",
+        "on-click": "corectrl 2>/dev/null || kitty -e bash -c 'sensors; read'"
+    },
+    "gamemode": {
+        "format": "{glyph}",
+        "glyph": "󰊗",
+        "hide-not-running": true,
+        "use-icon": false,
+        "tooltip": true,
+        "tooltip-format": "Gamemode activo ({count} app)"
+    },
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} {dynamic}",
+        "format-stopped": "",
+        "player-icons": {
+            "default": "▶"
+        },
+        "status-icons": {
+            "paused": "⏸"
+        },
+        "dynamic-order": [
+            "artist",
+            "title"
+        ],
+        "dynamic-len": 35,
+        "max-length": 40,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "tooltip": true
+    },
+    "custom/docker": {
+        "format": "󰡨",
+        "tooltip-format": "Docker — clic: lazydocker | clic der: contenedores (arranca el daemon solo si lo usas)",
+        "on-click": "kitty -e lazydocker",
+        "on-click-right": "kitty -e bash -c 'docker ps -a; echo; read -p \"Enter para cerrar...\"'"
     }
 }

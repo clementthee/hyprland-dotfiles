@@ -1,0 +1,7 @@
+[Unit]
+Description=Change wallpaper once (awww + pywal)
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/wallpaper.sh

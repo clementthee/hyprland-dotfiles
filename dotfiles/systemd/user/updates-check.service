@@ -1,0 +1,7 @@
+[Unit]
+Description=Check pacman/AUR updates for waybar
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/waybar/scripts/updates.sh
+Nice=19

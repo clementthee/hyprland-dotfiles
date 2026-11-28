@@ -1,3 +1,8 @@
+/*
+ * waybar/style.css — Hyprland top bar (Arch blue #1793d1 accent)
+ * EN: Groups: audio, connectivity, system, gaming; Nerd Font icons.
+ * ES (GT): Estilo Waybar — grupos audio/sistema; va con config (ver CONFIG-NOTAS.txt), simon patojo.
+ */
 * {
     border: none;
     border-radius: 0;
@@ -27,16 +32,16 @@ window#waybar {
     background: rgba(255, 255, 255, 0.1);
 }
 
-#cpu, #memory, #temperature, #pulseaudio, #wireplumber, #network, #idle_inhibitor, #custom-notification, #custom-media, #custom-updates, #custom-disk, #custom-docker, #clock {
+#cpu, #memory, #temperature, #pulseaudio, #wireplumber, #network, #idle_inhibitor, #custom-notification, #mpris, #custom-updates, #custom-docker, #disk, #clock {
     padding: 0 6px;
     margin: 0;
 }
 
-#cpu, #memory, #temperature, #custom-disk, #custom-updates, #custom-docker, #custom-arch {
+#cpu, #memory, #temperature, #disk, #custom-updates, #custom-docker, #custom-arch {
     transition: color 0.15s ease;
 }
 
-#cpu:hover, #memory:hover, #temperature:hover, #custom-disk:hover, #custom-updates:hover, #custom-docker:hover {
+#cpu:hover, #memory:hover, #temperature:hover, #disk:hover, #custom-updates:hover, #custom-docker:hover {
     color: #1793d1;
 }
 
@@ -51,34 +56,68 @@ window#waybar {
     margin: 0;
 }
 
-#custom-docker.docker-active {
-    color: #1793d1;
-}
-
-#custom-disk.disk-warn {
+#disk.warning {
     color: #e06c75;
     font-weight: bold;
 }
 
-#custom-gamemode.gamemode-on {
+#gamemode {
     color: #1793d1;
     font-weight: bold;
 }
 
-#custom-gpu.gpu-hot {
+#temperature.gpu.critical {
     color: #e06c75;
 }
 
-#custom-gpu.gpu-ok {
+#temperature.gpu {
     color: #ffffff;
 }
 
-#custom-gamemode, #custom-gpu {
+#gamemode, #temperature.gpu, #custom-steam {
     padding: 0 6px;
+}
+
+#custom-steam:hover {
+    color: #1793d1;
+}
+
+#custom-steam {
+    color: #888888;
 }
 
 #group-system {
     padding: 0 2px;
+}
+
+#group-audio {
+    background: rgba(45, 45, 45, 0.5);
+    border-radius: 6px;
+    margin: 3px 8px 3px 4px;
+    padding: 0 4px;
+}
+
+#group-audio #custom-cava {
+    margin: 0;
+    background: transparent;
+    min-width: 4.5em;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+#group-audio #mpris {
+    color: #e3dcdc;
+    padding: 0 6px;
+}
+
+#group-audio #wireplumber {
+    padding-right: 8px;
+}
+
+#group-connectivity,
+#group-tools,
+#group-gaming {
+    padding: 0 4px;
+    margin: 0 2px;
 }
 
 /* Asegura que el área del reloj sea sensible al mouse */
@@ -104,10 +143,12 @@ tooltip label {
 
 #custom-cava {
     padding: 0 10px;
-    background: rgba(45, 45, 45, 0.6); 
-    color: #e3dcdc; 
+    background: rgba(45, 45, 45, 0.6);
+    color: #e3dcdc;
     margin: 3px 6px;
     border-radius: 4px;
+    min-width: 4.5em;
+    font-family: "JetBrainsMono Nerd Font", monospace;
 }
 
 #custom-arch {

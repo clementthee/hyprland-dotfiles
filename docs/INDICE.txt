@@ -1,0 +1,24 @@
+# Hyprland dotfiles — ~/.config/hypr  (Arch, uwsm, Hyprland 0.57 con config Lua)
+
+hyprland.lua      config maestra (autostart minimo, binds, reglas de ventana y widgets)
+hyprland.conf     STUB autogenerado — no editar, usar hyprland.lua
+hypridle.conf     atenuar -> bloquear -> DPMS
+hyprlock.conf     pantalla de bloqueo
+
+scripts/          lo que se usa a diario (lo llaman binds, waybar o systemd)
+  widget.sh            Super+A WhatsApp / Super+G Music: widgets en special workspace
+  wallpaper.sh         cambia el fondo UNA vez (timer wallpaper.timer cada 5 min, Super+W)
+  wal-post.sh          hook de pywal: recolorea kitty y el borde degradado
+  hyprsunset-*.sh      filtro nocturno 20:00-07:00 (+ toggle Super+Shift+U)
+  volume-osd.sh / audio-volume.sh / brightness-osd.sh / ddc-brightness.sh / get-click-monitor.sh
+  steam_toggle.sh logout.sh cliphist-menu.sh mouse-profile-toggle.sh cleanup-disk.sh
+
+tools/audio/      diagnostico y arreglos MANUALES de audio (los llama el menu de volumen de waybar)
+tools/setup/      instalacion de un solo uso (deps, timeshift, pwvucontrol, php)
+
+Fuera de este directorio:
+  ~/.config/wireplumber/wireplumber.conf.d/50-audio.conf   prioridad de audio: USB > Bluetooth > jack frontal > HDMI
+  ~/.config/systemd/user/{wallpaper,updates-check}.{service,timer}
+  ~/.config/gamemode.ini    gamemode: performance al jugar, restaura EPP al salir
+  /etc/tmpfiles.d/cpu-power.conf   EPP balance_power + suelo 0.4 GHz en reposo
+  ~/.config-backup-20261128/   respaldo de TODO lo anterior a esta optimizacion

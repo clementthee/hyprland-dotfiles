@@ -15,8 +15,8 @@
     "snapshot_size": 20,
     "snapshot_size_unit": "%",
     "exclude": [
-        "/home/clementthee/.cache/**",
-        "/home/clementthee/.local/share/Trash/**"
+        "$HOME/.cache/**",
+        "$HOME/.local/share/Trash/**"
     ],
     "backup_location": "/mnt/datos/backups/timeshift",
     "backup_type": "rsync"

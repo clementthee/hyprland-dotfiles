@@ -37,3 +37,7 @@ hyprland.conf
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Generated on each machine (pywal hook writes these)
+dotfiles/fuzzel/colors.ini
+*.bak-*

@@ -1,0 +1,15 @@
+.notification {
+    background: rgba(15, 15, 15, 0.85); /* Vidrio tintado */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px; /* Un poco redondeado para los mensajes */
+    color: #ffffff;
+    margin: 5px;
+}
+
+.notification-content {
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+.notification-default-action:hover {
+    background: rgba(23, 147, 209, 0.3); /* Azul Arch al pasar el mouse */
+}

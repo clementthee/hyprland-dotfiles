@@ -1,0 +1,8 @@
+# Copy to /etc/modprobe.d/ via: sudo bash ~/.config/hypr/tools/audio/setup-alc222-hda.sh apply
+# ThinkCentre M75q Gen 2 — ALC222 combo TRRS trial 1/6
+options snd-hda-intel model=headset-mic
+# options snd-hda-intel model=alc-headset-jack
+# options snd-hda-intel model=dell-headset-multi
+# options snd-hda-intel model=alc283-sense-combo
+# options snd-hda-intel model=alc221-hp-mic
+# options snd-hda-intel model=17aa:32e4
